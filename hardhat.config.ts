@@ -16,6 +16,9 @@ if (process.env.PRIVATE_KEY_1)
 if (process.env.PRIVATE_KEY_2)
   accounts.push(process.env.PRIVATE_KEY_2);
 
+if (process.env.PRIVATE_KEY_3)
+  accounts.push(process.env.PRIVATE_KEY_3);
+
 if (process.env.PRIVATE_KEY && accounts.length === 0) {
   accounts.push(process.env.PRIVATE_KEY);
 }

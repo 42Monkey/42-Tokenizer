@@ -20,6 +20,9 @@ npx hardhat run deployment/local.ts
 
 # Network deployment
 npx hardhat run deployment/deploy.ts --network sepolia
+
+# Remote contract verification (after network deployment)
+npx hardhat run deployment/remote.ts --network sepolia
 ```
 
 ## Web3 101
