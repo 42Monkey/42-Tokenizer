@@ -40,7 +40,6 @@ npx hardhat run deployment/deploy.ts --network sepolia
 - It is the standard used for fungible tokens on the `Ethereum` blockchain.
 - It standardizes rules like `transfer`, `transferFrom`, `approve`, `allowance`, `balanceOf` and `totalSupply`.
 - I chose OpenZeppelin as it is the gold standard for secure smart contract development in production. Easier than writing a custom one from scratch.
-- [Smart contract ERC20 utilities and implementations](https://docs.openzeppelin.com/contracts/5.x/api/token/ERC20)
 
 ### What's a `fungible token`?
 
