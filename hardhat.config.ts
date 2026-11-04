@@ -1,15 +1,11 @@
-import { defineConfig } from "hardhat/config";
-import hardhatEthers from "@nomicfoundation/hardhat-ethers";
+import { HardhatUserConfig } from "hardhat/config";
+import "@nomicfoundation/hardhat-ethers";
 import * as dotenv from "dotenv";
 
 dotenv.config();
 
-const sepoliaConfig: any = {
-  type: "http",
-  url: process.env.SEPOLIA_RPC_URL || "https://ethereum-sepolia-rpc.publicnode.com",
-};
-
 const accounts: string[] = [];
+
 if (process.env.PRIVATE_KEY_1)
   accounts.push(process.env.PRIVATE_KEY_1);
 
@@ -19,24 +15,22 @@ if (process.env.PRIVATE_KEY_2)
 if (process.env.PRIVATE_KEY_3)
   accounts.push(process.env.PRIVATE_KEY_3);
 
+// fallback if only one key is provided
 if (process.env.PRIVATE_KEY && accounts.length === 0) {
   accounts.push(process.env.PRIVATE_KEY);
 }
 
-if (accounts.length > 0) {
-  sepoliaConfig.accounts = accounts;
-}
-
-export default defineConfig({
-  plugins: [hardhatEthers],
+const config: HardhatUserConfig = {
   solidity: "0.8.24",
   paths: {
     sources: "./code",
   },
   networks: {
-    sepolia: sepoliaConfig,
+    sepolia: {
+      url: "https://ethereum-sepolia-rpc.publicnode.com",
+      accounts: accounts.length > 0 ? accounts : undefined,
+    }
   },
-  etherscan: {
-    apiKey: process.env.ETHERSCAN_API_KEY || "",
-  },
-} as any);
+};
+
+export default config;
