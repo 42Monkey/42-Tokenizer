@@ -63,21 +63,30 @@ npx hardhat run deployment/remote.ts --network sepolia
 - It is the process of generating new tokens and introducing them into circulation, increasing the total token supply.
 - In standard `ERC20` tokens, minting is typically unrestricted or tied to a single owner. For `Monkey42`, minting is guarded by our `multisig` system, requiring approval from multiple admins before new tokens can be created.
 
-That's it for the bonuses.
-
 ---
 
 ```typescript
-// Mandatory part only (much easier)
+// Multisig snippet
 pragma solidity 0.8.24;
 
 import "@openzeppelin/contracts/token/ERC20/ERC20.sol";
 
 contract Monkey42 is ERC20 {
-    constructor(uint256 initialSupply) ERC20("Monkey42", "MKY") {
+    address[] public admins;
+    uint256 public threshold;
+    // ... multisig mapping and proposal logic ...
+
+    constructor(
+        address[] memory ownerAddresses,
+        uint256 requiredThreshold,
+        uint256 initialSupply
+    ) ERC20("Monkey42", "MKY") {
+        // ... initialization logic ...
         _mint(msg.sender, initialSupply);
     }
 }
 ```
 
+- [Sepolia PoW Faucet](https://sepolia-faucet.pk910.de/#/)
+- [Google Cloud Web3 Faucet](https://cloud.google.com/application/web3/faucet/ethereum/sepolia)
 - [OpenZeppelin Docs - ERC-20](https://docs.openzeppelin.com/contracts/5.x/erc20)
