@@ -1,4 +1,4 @@
-// // SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
 import "@openzeppelin/contracts/token/ERC20/ERC20.sol";
@@ -6,8 +6,9 @@ import "@openzeppelin/contracts/token/ERC20/ERC20.sol";
 contract Monkey42 is ERC20 {
     address[] public admins;
     uint256 public threshold;
-    mapping(address => bool) public isAdmin;
+    uint256 public nonce;
 
+    mapping(address => bool) public isAdmin;
     mapping(bytes32 => mapping(address => bool)) public approvals;
     mapping(bytes32 => uint256) public approvalCounts;
     mapping(bytes32 => bool) public executed;
@@ -25,8 +26,8 @@ contract Monkey42 is ERC20 {
         uint256 _threshold,
         uint256 initialSupply
     ) ERC20("Monkey42", "MKY") {
-        require(_admins.length > 0, "Admins required");
-        require(_threshold > 0 && _threshold <= _admins.length, "Invalid threshold");
+        require(_admins.length == 3, "Must have exactly 3 admins");
+        require(_threshold == 2, "Threshold must be 2");
 
         for (uint256 i = 0; i < _admins.length; i++) {
             address admin = _admins[i];
@@ -42,20 +43,21 @@ contract Monkey42 is ERC20 {
     }
 
     function mint(address to, uint256 amount) external onlyAdmin {
-        bytes32 actionHash = keccak256(abi.encodePacked("MINT", to, amount, block.chainid));
+        bytes32 actionHash = keccak256(abi.encodePacked("MINT", to, amount, block.chainid, nonce));
 
         require(!executed[actionHash], "Action already executed");
 
-        // Record approval if this admin hasn't approved yet
+        // records approval if this admin hasn't approved the current nonce yet
         if (!approvals[actionHash][msg.sender]) {
             approvals[actionHash][msg.sender] = true;
             approvalCounts[actionHash]++;
             emit AdminActionApproved(actionHash, msg.sender);
         }
 
-        // Check if threshold is met instantly without looping
+        // executes if the threshold is met
         if (approvalCounts[actionHash] >= threshold) {
             executed[actionHash] = true;
+            nonce++;
             _mint(to, amount);
             emit AdminActionExecuted(actionHash);
         }
