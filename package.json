@@ -6,8 +6,8 @@
   "scripts": {
     "compile": "npx hardhat compile",
     "local": "npx hardhat run deployment/local.ts",
-    "deploy:sepolia": "npx hardhat run deployment/deploy.ts --network sepolia",
-    "remote:sepolia": "npx hardhat run deployment/remote.ts --network sepolia"
+    "deploy": "npx hardhat run deployment/deploy.ts --network sepolia",
+    "remote": "npx hardhat run deployment/remote.ts --network sepolia"
   },
   "keywords": [],
   "author": "42Monkey",
