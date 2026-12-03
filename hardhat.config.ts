@@ -1,5 +1,6 @@
 import { HardhatUserConfig } from "hardhat/config";
 import "@nomicfoundation/hardhat-ethers";
+import "solidity-coverage";
 import * as dotenv from "dotenv";
 
 dotenv.config();
