@@ -17,6 +17,7 @@
     "@types/node": "^26.6.6",
     "ethers": "^6.17.0",
     "hardhat": "^2.29.1",
+    "solidity-coverage": "^0.8.17",
     "ts-node": "^10.9.2",
     "typescript": "^5.4.5"
   },
